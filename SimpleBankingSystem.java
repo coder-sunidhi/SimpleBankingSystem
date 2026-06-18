@@ -1,50 +1,85 @@
-// Simple Banking System in Java - Demonstrating OOP Concepts
-// Task 3: Build a simple banking system using Java
-
+/**
+ * Simple Banking System in Java - Demonstrating OOP Concepts
+ * 
+ * This program implements a basic banking system using Object-Oriented Programming principles:
+ * Encapsulation, Inheritance, and Polymorphism.
+ * 
+ * @author Grok
+ * @version 1.0
+ */
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// Base Class: Bank Account (Encapsulation)
+/**
+ * Base class representing a Bank Account.
+ * Demonstrates Encapsulation with private fields and public methods.
+ */
 class BankAccount {
     private String accountNumber;
     private String accountHolder;
-    private double balance;
+    private double accountBalance;
 
-    // Constructor
+    /**
+     * Constructor to create a new Bank Account.
+     * 
+     * @param accountNumber  Unique account identifier
+     * @param accountHolder  Name of the account holder
+     * @param initialBalance Initial balance (must be non-negative)
+     */
     public BankAccount(String accountNumber, String accountHolder, double initialBalance) {
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
-        this.balance = initialBalance > 0 ? initialBalance : 0;
+        this.accountBalance = initialBalance > 0 ? initialBalance : 0;
     }
 
-    // Getter methods
+    /**
+     * Returns the account number.
+     * @return account number
+     */
     public String getAccountNumber() {
         return accountNumber;
     }
 
+    /**
+     * Returns the account holder's name.
+     * @return account holder name
+     */
     public String getAccountHolder() {
         return accountHolder;
     }
 
-    public double getBalance() {
-        return balance;
+    /**
+     * Returns the current account balance.
+     * @return current balance
+     */
+    public double getAccountBalance() {
+        return accountBalance;
     }
 
-    // Deposit method
+    /**
+     * Deposits money into the account.
+     * 
+     * @param amount Amount to deposit (must be positive)
+     */
     public void deposit(double amount) {
         if (amount > 0) {
-            balance += amount;
-            System.out.println("₹" + amount + " deposited successfully. New balance: ₹" + balance);
+            accountBalance += amount;
+            System.out.println("₹" + amount + " deposited successfully. New balance: ₹" + accountBalance);
         } else {
             System.out.println("Invalid deposit amount!");
         }
     }
 
-    // Withdraw method
+    /**
+     * Withdraws money from the account if sufficient balance is available.
+     * 
+     * @param amount Amount to withdraw
+     * @return true if withdrawal successful, false otherwise
+     */
     public boolean withdraw(double amount) {
-        if (amount > 0 && amount <= balance) {
-            balance -= amount;
-            System.out.println("₹" + amount + " withdrawn successfully. New balance: ₹" + balance);
+        if (amount > 0 && amount <= accountBalance) {
+            accountBalance -= amount;
+            System.out.println("₹" + amount + " withdrawn successfully. New balance: ₹" + accountBalance);
             return true;
         } else {
             System.out.println("Insufficient balance or invalid amount!");
@@ -52,28 +87,44 @@ class BankAccount {
         }
     }
 
-    // Display account info
+    /**
+     * Displays detailed account information.
+     */
     public void displayAccountInfo() {
         System.out.println("\n--- Account Details ---");
         System.out.println("Account Number: " + accountNumber);
         System.out.println("Account Holder: " + accountHolder);
-        System.out.println("Balance: ₹" + balance);
+        System.out.println("Balance: ₹" + accountBalance);
         System.out.println("-----------------------");
     }
 }
 
-// Derived Class: Savings Account (Inheritance + Polymorphism)
+/**
+ * Savings Account class that inherits from BankAccount.
+ * Adds interest calculation functionality.
+ */
 class SavingsAccount extends BankAccount {
     private double interestRate;
 
-    public SavingsAccount(String accountNumber, String accountHolder, double initialBalance, double interestRate) {
+    /**
+     * Constructor for Savings Account.
+     * 
+     * @param accountNumber  Unique account identifier
+     * @param accountHolder  Name of the account holder
+     * @param initialBalance Initial balance
+     * @param interestRate   Annual interest rate in percentage
+     */
+    public SavingsAccount(String accountNumber, String accountHolder, 
+                         double initialBalance, double interestRate) {
         super(accountNumber, accountHolder, initialBalance);
         this.interestRate = interestRate;
     }
 
-    // Method to add interest (Polymorphism example)
+    /**
+     * Calculates and adds interest to the account balance.
+     */
     public void addInterest() {
-        double interest = getBalance() * interestRate / 100;
+        double interest = getAccountBalance() * interestRate / 100;
         deposit(interest);
         System.out.println("Interest added: ₹" + interest);
     }
@@ -86,15 +137,29 @@ class SavingsAccount extends BankAccount {
     }
 }
 
-// Bank Class: Manages multiple accounts (Composition)
+/**
+ * Bank class that manages multiple bank accounts.
+ * Demonstrates composition and account management.
+ */
 class Bank {
     private ArrayList<BankAccount> accounts = new ArrayList<>();
 
+    /**
+     * Adds a new account to the bank.
+     * 
+     * @param account The BankAccount to add
+     */
     public void addAccount(BankAccount account) {
         accounts.add(account);
         System.out.println("Account created successfully! Account Number: " + account.getAccountNumber());
     }
 
+    /**
+     * Finds an account by account number.
+     * 
+     * @param accountNumber The account number to search for
+     * @return BankAccount if found, null otherwise
+     */
     public BankAccount findAccount(String accountNumber) {
         for (BankAccount acc : accounts) {
             if (acc.getAccountNumber().equals(accountNumber)) {
@@ -104,6 +169,9 @@ class Bank {
         return null;
     }
 
+    /**
+     * Displays information for all accounts in the bank.
+     */
     public void displayAllAccounts() {
         if (accounts.isEmpty()) {
             System.out.println("No accounts found!");
@@ -116,7 +184,9 @@ class Bank {
     }
 }
 
-// Main Class
+/**
+ * Main class containing the entry point and user interface.
+ */
 public class SimpleBankingSystem {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -139,92 +209,106 @@ public class SimpleBankingSystem {
 
             switch (choice) {
                 case "1":
-                    System.out.print("Enter Account Number: ");
-                    String accNum = scanner.nextLine();
-                    System.out.print("Enter Account Holder Name: ");
-                    String name = scanner.nextLine();
-                    System.out.print("Enter Initial Balance: ");
-                    double initialBal = scanner.nextDouble();
-                    scanner.nextLine(); // consume newline
-
-                    System.out.print("Is this a Savings Account? (y/n): ");
-                    String isSavings = scanner.nextLine().trim().toLowerCase();
-
-                    if (isSavings.equals("y")) {
-                        System.out.print("Enter Interest Rate (%): ");
-                        double rate = scanner.nextDouble();
-                        scanner.nextLine();
-                        SavingsAccount savings = new SavingsAccount(accNum, name, initialBal, rate);
-                        bank.addAccount(savings);
-                    } else {
-                        BankAccount regular = new BankAccount(accNum, name, initialBal);
-                        bank.addAccount(regular);
-                    }
+                    createAccount(bank, scanner);
                     break;
-
                 case "2":
-                    System.out.print("Enter Account Number: ");
-                    String depAcc = scanner.nextLine();
-                    BankAccount depAccount = bank.findAccount(depAcc);
-                    if (depAccount != null) {
-                        System.out.print("Enter amount to deposit: ");
-                        double depAmount = scanner.nextDouble();
-                        scanner.nextLine();
-                        depAccount.deposit(depAmount);
-                    } else {
-                        System.out.println("Account not found!");
-                    }
+                    performDeposit(bank, scanner);
                     break;
-
                 case "3":
-                    System.out.print("Enter Account Number: ");
-                    String withAcc = scanner.nextLine();
-                    BankAccount withAccount = bank.findAccount(withAcc);
-                    if (withAccount != null) {
-                        System.out.print("Enter amount to withdraw: ");
-                        double withAmount = scanner.nextDouble();
-                        scanner.nextLine();
-                        withAccount.withdraw(withAmount);
-                    } else {
-                        System.out.println("Account not found!");
-                    }
+                    performWithdrawal(bank, scanner);
                     break;
-
                 case "4":
-                    System.out.print("Enter Account Number: ");
-                    String balAcc = scanner.nextLine();
-                    BankAccount balanceAccount = bank.findAccount(balAcc);
-                    if (balanceAccount != null) {
-                        balanceAccount.displayAccountInfo();
-                    } else {
-                        System.out.println("Account not found!");
-                    }
+                    checkBalance(bank, scanner);
                     break;
-
                 case "5":
-                    System.out.print("Enter Savings Account Number: ");
-                    String intAcc = scanner.nextLine();
-                    BankAccount interestAccount = bank.findAccount(intAcc);
-                    if (interestAccount instanceof SavingsAccount) {
-                        ((SavingsAccount) interestAccount).addInterest();
-                    } else {
-                        System.out.println("Not a Savings Account or Account not found!");
-                    }
+                    addInterest(bank, scanner);
                     break;
-
                 case "6":
                     bank.displayAllAccounts();
                     break;
-
                 case "7":
                     System.out.println("Thank you for using the Banking System!");
                     break;
-
                 default:
                     System.out.println("Invalid choice! Please try again.");
             }
         } while (!choice.equals("7"));
 
         scanner.close();
+    }
+
+    // Helper methods for cleaner main method
+    private static void createAccount(Bank bank, Scanner scanner) {
+        System.out.print("Enter Account Number: ");
+        String accNum = scanner.nextLine();
+        System.out.print("Enter Account Holder Name: ");
+        String name = scanner.nextLine();
+        System.out.print("Enter Initial Balance: ");
+        double initialBal = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.print("Is this a Savings Account? (y/n): ");
+        String isSavings = scanner.nextLine().trim().toLowerCase();
+
+        if (isSavings.equals("y")) {
+            System.out.print("Enter Interest Rate (%): ");
+            double rate = scanner.nextDouble();
+            scanner.nextLine();
+            SavingsAccount savings = new SavingsAccount(accNum, name, initialBal, rate);
+            bank.addAccount(savings);
+        } else {
+            BankAccount regular = new BankAccount(accNum, name, initialBal);
+            bank.addAccount(regular);
+        }
+    }
+
+    private static void performDeposit(Bank bank, Scanner scanner) {
+        System.out.print("Enter Account Number: ");
+        String accNum = scanner.nextLine();
+        BankAccount account = bank.findAccount(accNum);
+        if (account != null) {
+            System.out.print("Enter amount to deposit: ");
+            double amount = scanner.nextDouble();
+            scanner.nextLine();
+            account.deposit(amount);
+        } else {
+            System.out.println("Account not found!");
+        }
+    }
+
+    private static void performWithdrawal(Bank bank, Scanner scanner) {
+        System.out.print("Enter Account Number: ");
+        String accNum = scanner.nextLine();
+        BankAccount account = bank.findAccount(accNum);
+        if (account != null) {
+            System.out.print("Enter amount to withdraw: ");
+            double amount = scanner.nextDouble();
+            scanner.nextLine();
+            account.withdraw(amount);
+        } else {
+            System.out.println("Account not found!");
+        }
+    }
+
+    private static void checkBalance(Bank bank, Scanner scanner) {
+        System.out.print("Enter Account Number: ");
+        String accNum = scanner.nextLine();
+        BankAccount account = bank.findAccount(accNum);
+        if (account != null) {
+            account.displayAccountInfo();
+        } else {
+            System.out.println("Account not found!");
+        }
+    }
+
+    private static void addInterest(Bank bank, Scanner scanner) {
+        System.out.print("Enter Savings Account Number: ");
+        String accNum = scanner.nextLine();
+        BankAccount account = bank.findAccount(accNum);
+        if (account instanceof SavingsAccount) {
+            ((SavingsAccount) account).addInterest();
+        } else {
+            System.out.println("Not a Savings Account or Account not found!");
+        }
     }
 }
